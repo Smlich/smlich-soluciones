@@ -1,12 +1,15 @@
 # SMlich Soluciones IT — Web de presentación
 
-Página web de presentación (one-page) de **SMlich Soluciones IT** (Tucumán, Argentina). Muestra de forma directa las capacidades, tecnologías y métricas reales aplicadas en producción.
+Página web de presentación (one-page, **mobile-first**) de **SMlich Soluciones IT** (Tucumán, Argentina). Muestra capacidades técnicas, stack verificado y un caso real en producción con capturas interactivas.
 
-## Stack
+## Stack y características
 
 - **Vite 8** + **React 19**
 - **Tailwind CSS 4** (`@tailwindcss/vite`)
 - **Prerender SSR** en build (`src/entry-server.jsx` + `scripts/prerender.mjs`)
+- **Carruseles nativos accesibles** (`src/components/Carousel.jsx`) basados en CSS Scroll Snap, `overscroll-behavior-x: contain`, botones previos/siguientes con redirección de foco, indicadores diferenciados por forma (`aria-current`) y anuncios `aria-live`
+- **Imágenes optimizadas en WebP** (arte futurista unificado + capturas reales de escritorio y móvil de Carnívoras Tucumán), con `fetchpriority="high"` en LCP y `loading="lazy"` fuera del primer pantallazo
+- **Navegación móvil de acceso rápido** con enlaces táctiles (`>= 40–44 px`)
 - **Fuentes WOFF2 locales** (`Bricolage Grotesque`, `Plus Jakarta Sans`, `JetBrains Mono`) con métricas de fallback
 - **lucide-react** para iconografía
 - **CSP estricta** definida en `public/_headers` (sin estilos ni scripts inline)
@@ -27,7 +30,7 @@ npm run dev
 # Build de producción + prerender SEO en dist/
 npm run build
 
-# Verificar dist/index.html, canonical, JSON-LD, CSP y assets
+# Verificar dist/index.html, carruseles, imágenes WebP, canonical, JSON-LD y CSP
 npm run verify
 
 # Previsualizar el build prerenderizado (http://127.0.0.1:4173)
@@ -45,7 +48,13 @@ npm run preview
 - **Node version:** `24`
 - **Cabeceras de seguridad, cache y `noindex` temporal:** `public/_headers`
 
-El deploy inicial se realizó desde la carpeta del proyecto mediante el MCP oficial de Netlify (`npx -y @netlify/mcp@latest --site-id 8ca40a43-d0a0-43b7-84d5-a4352e2a5355 --proxy-path "<proxy-url-temporal>"`), que sube el repo y ejecuta `npm run build` en Netlify.
+## Subida a GitHub
+
+El repositorio local usa la rama `main` con remoto `origin` apuntando a `https://github.com/Smlich/smlich-soluciones.git`. Si el repositorio aún no existe en GitHub, crealo vacío (sin README) y ejecutá:
+
+```bash
+git push -u origin main
+```
 
 ## Checklist de lanzamiento en `smlich.com.ar`
 

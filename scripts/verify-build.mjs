@@ -26,11 +26,15 @@ const html = fs.readFileSync(indexPath, 'utf8');
 
 check(!html.includes('<!--app-html-->'), 'Marcador <!--app-html--> reemplazado');
 check(
-  html.includes('Ingeniería web full-stack, SEO técnico e IA aplicada.'),
+  html.includes('Ingeniería web full-stack,') && html.includes('SEO técnico e IA aplicada.'),
   'H1 presente en el HTML prerenderizado'
 );
 check(html.includes('wa.me/5493816168898'), 'Enlace wa.me/5493816168898 presente');
 check(!/\sstyle="/i.test(html), 'Sin atributos style inline en dist/index.html');
+check(
+  html.includes('aria-roledescription="carousel"'),
+  'Carruseles accesibles prerenderizados'
+);
 
 const jsonLdMatch = html.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i);
 let jsonLdOk = false;
@@ -65,6 +69,27 @@ const expectedFonts = [
 const allFontsExist =
   fs.existsSync(fontsDir) && expectedFonts.every((font) => fs.existsSync(path.join(fontsDir, font)));
 check(allFontsExist, 'Todos los archivos .woff2 presentes en dist/fonts');
+
+const expectedImages = [
+  'images/hero/smlich-architecture.webp',
+  'images/capabilities/cap-mobile.webp',
+  'images/capabilities/cap-fullstack.webp',
+  'images/capabilities/cap-seo.webp',
+  'images/capabilities/cap-ia.webp',
+  'images/case/carnivoras-home-desktop.webp',
+  'images/case/carnivoras-catalogo-desktop.webp',
+  'images/case/carnivoras-vivero-desktop.webp',
+  'images/case/carnivoras-cuidados-desktop.webp',
+  'images/case/carnivoras-juegos-desktop.webp',
+  'images/case/carnivoras-home-mobile.webp',
+  'images/case/carnivoras-cart-mobile.webp',
+];
+const missingImages = expectedImages.filter((rel) => !fs.existsSync(path.join(distDir, rel)));
+check(
+  missingImages.length === 0,
+  `Las ${expectedImages.length} imágenes WebP presentes en dist/images`,
+  missingImages.join(', ')
+);
 
 if (failed) {
   process.exit(1);

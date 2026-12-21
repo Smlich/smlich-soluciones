@@ -161,13 +161,47 @@
   }
 }
 
+/* Overlays de integración visual para imágenes oscuras */
+.hero-media-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 12, 18, 0.12) 0%,
+    rgba(4, 12, 18, 0.04) 48%,
+    rgba(7, 20, 28, 0.72) 100%
+  );
+}
+
+.card-media-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 12, 18, 0.06) 0%,
+    rgba(4, 12, 18, 0.18) 55%,
+    rgba(7, 20, 28, 0.86) 100%
+  );
+}
+
+.mobile-showcase-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 70% at 30% 50%, rgba(86, 224, 204, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 72% 50%, rgba(125, 211, 252, 0.14), transparent 70%);
+}
+
 /* Superficies glass con borde degradado sutil */
 .glass-card {
   position: relative;
   border-radius: 1.25rem;
   border: 1px solid transparent;
   background:
-    linear-gradient(155deg, rgba(14, 37, 49, 0.72), rgba(7, 20, 28, 0.88)) padding-box,
+    linear-gradient(155deg, rgba(14, 37, 49, 0.74), rgba(7, 20, 28, 0.9)) padding-box,
     linear-gradient(145deg, rgba(125, 211, 252, 0.32), rgba(86, 224, 204, 0.12) 48%, rgba(224, 242, 254, 0.18)) border-box;
   box-shadow:
     0 24px 60px -32px rgba(0, 0, 0, 0.85),
@@ -178,9 +212,9 @@
 }
 
 .glass-card--interactive:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   background:
-    linear-gradient(155deg, rgba(14, 37, 49, 0.86), rgba(7, 20, 28, 0.94)) padding-box,
+    linear-gradient(155deg, rgba(14, 37, 49, 0.88), rgba(7, 20, 28, 0.94)) padding-box,
     linear-gradient(145deg, rgba(86, 224, 204, 0.65), rgba(125, 211, 252, 0.35) 55%, rgba(224, 242, 254, 0.35)) border-box;
   box-shadow:
     0 28px 70px -30px rgba(86, 224, 204, 0.24),
@@ -231,6 +265,146 @@
   background-color: rgba(14, 37, 49, 0.82);
 }
 
+/* Barra móvil de acceso rápido */
+.mobile-nav-strip {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+}
+
+.mobile-nav-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Carrusel nativo accesible (CSS Scroll Snap + overscroll containment) */
+.carousel-scrollbar-hidden {
+  scrollbar-width: none;
+}
+
+.carousel-scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  gap: 1rem;
+  padding-bottom: 0.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.carousel-track--full > .carousel-slide--full {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
+.carousel-track--peek > .carousel-slide--peek {
+  flex: 0 0 86%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 48rem) {
+  .carousel-track--peek {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .carousel-track--peek > .carousel-slide--peek {
+    flex: auto;
+  }
+}
+
+.carousel-control {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(125, 211, 252, 0.36);
+  background-color: rgba(14, 37, 49, 0.72);
+  color: var(--color-ice);
+  touch-action: manipulation;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.carousel-control:hover:not(:disabled) {
+  border-color: rgba(86, 224, 204, 0.85);
+  background-color: rgba(86, 224, 204, 0.16);
+  color: var(--color-teal);
+}
+
+.carousel-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.carousel-marker {
+  display: inline-flex;
+  min-height: 2rem;
+  min-width: 2rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: transparent;
+  padding: 0 0.25rem;
+  touch-action: manipulation;
+}
+
+.carousel-marker__dot {
+  display: block;
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  background-color: rgba(125, 211, 252, 0.25);
+  transition: width 220ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+
+.carousel-marker:hover .carousel-marker__dot {
+  background-color: rgba(86, 224, 204, 0.55);
+}
+
+.carousel-marker__dot--active {
+  width: 1.75rem;
+  border-color: var(--color-teal);
+  background-color: var(--color-teal);
+  box-shadow: 0 0 12px rgba(86, 224, 204, 0.5);
+}
+
+/* Marcos de teléfono minimalistas para Slide Mobile-First */
+.phone-frame {
+  border-radius: 1.25rem;
+  border: 2px solid rgba(125, 211, 252, 0.38);
+  background-color: #050f16;
+  padding: 0.3rem;
+  box-shadow:
+    0 22px 46px -18px rgba(0, 0, 0, 0.9),
+    0 0 28px -12px rgba(86, 224, 204, 0.28);
+}
+
+.phone-frame__screen {
+  overflow: hidden;
+  border-radius: 0.95rem;
+  background-color: #040c12;
+}
+
 /* Terminal del hero con línea de escaneo y aparición escalonada */
 .terminal-shell {
   position: relative;
@@ -259,7 +433,7 @@
     opacity: 0.75;
   }
   100% {
-    transform: translateY(24rem);
+    transform: translateY(20rem);
     opacity: 0;
   }
 }
@@ -346,8 +520,8 @@
 /* Revelado progresivo al hacer scroll (sin JS; visible por defecto) */
 @keyframes scroll-unveil {
   from {
-    opacity: 0.18;
-    transform: translateY(22px);
+    opacity: 0.22;
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -360,21 +534,18 @@
     .reveal-on-scroll {
       animation: scroll-unveil linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 26%;
+      animation-range: entry 0% cover 24%;
     }
   }
 }
 
-/* Scroll horizontal suave para filtros en pantallas muy chicas */
-.filter-strip {
-  scrollbar-width: none;
-}
-
-.filter-strip::-webkit-scrollbar {
-  display: none;
-}
-
-/* Desfase para anclas con header sticky */
+/* Desfase para anclas con header sticky (incluye barra móvil < md) */
 section[id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 7.75rem;
+}
+
+@media (min-width: 48rem) {
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
 }
