@@ -27,7 +27,7 @@ npm run dev
 # Build de producción + prerender SEO en dist/
 npm run build
 
-# Verificar dist/index.html, JSON-LD, CSP y assets
+# Verificar dist/index.html, canonical, JSON-LD, CSP y assets
 npm run verify
 
 # Previsualizar el build prerenderizado (http://127.0.0.1:4173)
@@ -36,17 +36,21 @@ npm run preview
 
 *(En Windows PowerShell, usar `npm.cmd` si la ejecución de `npm.ps1` está restringida.)*
 
-## Deploy en Netlify
+## Deploy de prueba en Netlify
 
-El proyecto incluye `netlify.toml`:
-
-- **Build command:** `npm run build`
+- **URL de prueba:** https://smlich-soluciones.netlify.app
+- **Panel en Netlify:** https://app.netlify.com/projects/smlich-soluciones
+- **Build command:** `npm run build` (`netlify.toml`)
 - **Publish directory:** `dist`
 - **Node version:** `24`
-- **Cabeceras de seguridad y cache:** `public/_headers`
+- **Cabeceras de seguridad, cache y `noindex` temporal:** `public/_headers`
 
-## Pendiente cuando haya dominio propio
+El deploy inicial se realizó desde la carpeta del proyecto mediante el MCP oficial de Netlify (`npx -y @netlify/mcp@latest --site-id 8ca40a43-d0a0-43b7-84d5-a4352e2a5355 --proxy-path "<proxy-url-temporal>"`), que sube el repo y ejecuta `npm run build` en Netlify.
 
-- Completar `SITE_URL` en `src/data/site.js`.
-- Agregar etiqueta `<link rel="canonical">`, `og:url` y `og:image` con URLs absolutas en `index.html`.
-- Generar `public/sitemap.xml` y referenciarlo desde `public/robots.txt`.
+## Checklist de lanzamiento en `smlich.com.ar`
+
+1. En **Netlify → Domain management**, agregar `smlich.com.ar` (y `www.smlich.com.ar` redirigiendo al dominio apex) como dominio personalizado.
+2. En el registrador **NIC Argentina / DNS**, apuntar según las instrucciones de Netlify (delegar a Netlify DNS o cargar registro A/ALIAS + CNAME `www`).
+3. Esperar la emisión del certificado HTTPS de Let's Encrypt.
+4. Quitar la línea `X-Robots-Tag: noindex, nofollow` (y su comentario temporal) de `public/_headers`, hacer rebuild y redeploy.
+5. Enviar `https://smlich.com.ar/sitemap.xml` en **Google Search Console**.

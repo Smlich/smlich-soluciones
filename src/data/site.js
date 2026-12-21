@@ -1,6 +1,5 @@
-// TODO: completar con el dominio definitivo de SMlich Soluciones IT cuando esté activo
-// y habilitar canonical, og:url, og:image absolutos y sitemap.xml.
-export const SITE_URL = '';
+// Dominio final. Mientras se prueba en netlify.app el sitio lleva X-Robots-Tag: noindex (ver public/_headers).
+export const SITE_URL = 'https://smlich.com.ar';
 
 export const BRAND_NAME = 'SMlich Soluciones IT';
 export const LOCATION = 'Tucumán, Argentina';

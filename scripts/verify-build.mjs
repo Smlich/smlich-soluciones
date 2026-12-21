@@ -44,9 +44,14 @@ if (jsonLdMatch) {
 }
 check(jsonLdOk, 'JSON-LD ProfessionalService válido');
 
+check(
+  html.includes('rel="canonical" href="https://smlich.com.ar/"'),
+  'Canonical https://smlich.com.ar/ presente'
+);
 check(fs.existsSync(path.join(distDir, '_headers')), 'dist/_headers presente');
 check(fs.existsSync(path.join(distDir, 'favicon.svg')), 'dist/favicon.svg presente');
 check(fs.existsSync(path.join(distDir, 'robots.txt')), 'dist/robots.txt presente');
+check(fs.existsSync(path.join(distDir, 'sitemap.xml')), 'dist/sitemap.xml presente');
 
 const fontsDir = path.join(distDir, 'fonts');
 const expectedFonts = [
