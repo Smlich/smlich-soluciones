@@ -1,0 +1,22 @@
+{
+  "name": "SMlich Soluciones IT",
+  "short_name": "SMlich IT",
+  "description": "Ingeniería web full-stack, SEO técnico e IA aplicada desde Tucumán, Argentina.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040c12",
+  "theme_color": "#040c12",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

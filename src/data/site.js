@@ -11,8 +11,11 @@ export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICo
 
 export const NAV_LINKS = [
   { label: 'Capacidades', href: '#capacidades' },
+  { label: 'Soluciones', href: '#soluciones' },
+  { label: 'Proceso', href: '#proceso' },
   { label: 'Stack', href: '#stack' },
   { label: 'Caso real', href: '#caso' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'Contacto', href: '#contacto' },
 ];
 

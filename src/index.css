@@ -517,6 +517,23 @@
   color: transparent;
 }
 
+/* Acordeón FAQ nativo accesible (<details>/<summary>) */
+.faq-summary {
+  list-style: none;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-chevron {
+  transition: transform 200ms ease;
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
 /* Revelado progresivo al hacer scroll (sin JS; visible por defecto) */
 @keyframes scroll-unveil {
   from {
@@ -537,6 +554,19 @@
       animation-range: entry 0% cover 24%;
     }
   }
+}
+
+/* Contador de visitas (estados SSR-safe y telemetría) */
+.visit-counter {
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.visit-counter[data-visit-state="live"] {
+  border-color: rgba(86, 224, 204, 0.42);
+}
+
+.visit-counter[data-visit-state="offline"] {
+  border-color: rgba(125, 211, 252, 0.16);
 }
 
 /* Desfase para anclas con header sticky (incluye barra móvil < md) */

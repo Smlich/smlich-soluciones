@@ -1,0 +1,53 @@
+# SMlich Soluciones IT
+
+> Ingeniería web full-stack, SEO técnico e IA aplicada desde San Miguel de Tucumán, Argentina.
+
+SMlich Soluciones IT diseña y desarrolla sitios y tiendas web rápidos, seguros y medibles. Cada tecnología mostrada en el sitio funciona en producción.
+
+## Información general
+
+- Ubicación: San Miguel de Tucumán, Tucumán, Argentina
+- Cobertura: Argentina
+- Contacto directo (WhatsApp): +54 9 381 616 8898 (https://wa.me/5493816168898)
+- Dominio final previsto: https://smlich.com.ar/ (actualmente en prueba en https://smlich-soluciones.netlify.app/)
+
+## Capacidades principales
+
+1. Maquetación mobile-first y accesibilidad (HTML5 semántico, 320 px a 1440 px+, fuentes WOFF2 locales, WCAG).
+2. Ingeniería full-stack y seguridad (React 19 + Vite 8, Express 5 + MongoDB / Netlify Blobs, Google OAuth PKCE, CSP estricta, Zod, rate-limit).
+3. SEO técnico, rendimiento y conversión (HTML prerenderizado, JSON-LD / Schema.org, Google Merchant feed, sitemap, robots.txt, llms.txt, Core Web Vitals).
+4. Web + IA a medida (asistentes Gemini API con cuota diaria por IP, panel admin con Live Customizer, videojuegos Canvas 2D en TypeScript).
+
+## Soluciones ofrecidas a clientes
+
+- Sitio y catálogo mobile-first optimizado
+- Carrito y consulta armada por WhatsApp
+- Panel de administración y edición en vivo (`noindex`)
+- Contador de visitas y métricas propias
+- SEO técnico, prerenderizado y Google Merchant
+- Asistentes con IA aplicada y cuota controlada
+- Autenticación segura y blindaje por defecto
+- Álbum fotográfico WebP y experiencias Canvas 2D
+- Backend propio, API REST y base de datos dual
+- QA automatizado, pruebas e integración continua
+
+## Stack verificado
+
+- Frontend: React 19, Vite 8, Tailwind CSS 4, TypeScript, Canvas 2D, lucide-react
+- Backend y datos: Node.js, Express 5, MongoDB Atlas + Mongoose, Better Auth, Zod, Helmet
+- Cloud y DevOps: Netlify (hosting + Functions), Netlify Blobs, GitHub Actions, Dependabot
+- SEO y rendimiento: Prerender SEO, JSON-LD / Schema.org, Google Merchant feed, Sharp (WebP/JPEG), Fuentes WOFF2 locales
+- Calidad: Node test runner, tsx --test, Chrome headless (QA responsive), Lighthouse, npm audit
+- IA: Gemini API
+
+## Caso real en producción
+
+- **Carnívoras Tucumán** (https://carnivorastucuman.com.ar): tienda web multipágina con catálogo optimizado, pedidos por WhatsApp, panel admin `noindex`, asistente botánico con Gemini API, álbum de fotos reales en WebP y videojuego propio *Dionaea Strike* en Canvas 2D (69 tests).
+- Métricas verificadas: 180 tests automatizados, 995 comprobaciones SEO, Lighthouse móvil 100/100/100/100 (Home), 0 vulnerabilidades en dependencias productivas y 0 violaciones de CSP.
+
+## Proceso de trabajo (4 etapas)
+
+1. Relevamiento: alcance y estructura de secciones según los objetivos del negocio.
+2. Arquitectura y prototipo: estética mobile-first, SEO técnico e integraciones.
+3. Desarrollo y QA automatizado: código limpio, CSP estricta, optimización y verificación de 320 px a 1440 px.
+4. Lanzamiento y entrega: publicación, repositorio propio en GitHub con deploy continuo y documentación clara.

@@ -1,8 +1,11 @@
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Capacidades from './components/Capacidades.jsx';
+import Soluciones from './components/Soluciones.jsx';
+import Proceso from './components/Proceso.jsx';
 import Stack from './components/Stack.jsx';
 import CasoReal from './components/CasoReal.jsx';
+import Faq from './components/Faq.jsx';
 import Contacto from './components/Contacto.jsx';
 import Footer from './components/Footer.jsx';
 
@@ -21,8 +24,11 @@ export default function App() {
         <main id="contenido" className="flex-1">
           <Hero />
           <Capacidades />
+          <Soluciones />
+          <Proceso />
           <Stack />
           <CasoReal />
+          <Faq />
           <Contacto />
         </main>
 

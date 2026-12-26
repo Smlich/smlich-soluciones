@@ -1,0 +1,188 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+  --color-void: #040c12;
+  --color-abyss: #07141c;
+  --color-surface: #0e2531;
+  --color-ice: #e0f2fe;
+  --color-sky: #7dd3fc;
+  --color-teal: #56e0cc;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: clip;
+  background-color: var(--color-void);
+  color: var(--color-ice);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% -10%, rgba(125, 211, 252, 0.14), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 88% 28%, rgba(86, 224, 204, 0.11), transparent 70%),
+    var(--color-void);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+.error-shell {
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.error-card {
+  width: 100%;
+  max-width: 36rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  background: linear-gradient(155deg, rgba(14, 37, 49, 0.78), rgba(7, 20, 28, 0.94));
+  padding: 2rem 1.5rem;
+  box-shadow:
+    0 24px 60px -32px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(224, 242, 254, 0.08);
+}
+
+@media (min-width: 40rem) {
+  .error-card {
+    padding: 2.75rem 2.5rem;
+  }
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 0.5rem;
+  color: var(--color-ice);
+  text-decoration: none;
+}
+
+.brand-logo {
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.error-code {
+  margin: 1.75rem 0 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-teal);
+}
+
+.error-title {
+  margin: 0.75rem 0 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-ice);
+}
+
+.error-copy {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(224, 242, 254, 0.8);
+}
+
+.error-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 32rem) {
+  .error-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.875rem;
+  padding: 0.875rem 1.5rem;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: transform 180ms ease, filter 180ms ease, border-color 180ms ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #56e0cc 0%, #7dd3fc 100%);
+  font-weight: 700;
+  color: var(--color-void);
+  box-shadow: 0 14px 36px -14px rgba(86, 224, 204, 0.65);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  background-color: rgba(14, 37, 49, 0.55);
+  font-weight: 600;
+  color: var(--color-ice);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  border-color: rgba(86, 224, 204, 0.65);
+}
